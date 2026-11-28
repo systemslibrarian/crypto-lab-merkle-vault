@@ -26,7 +26,7 @@
  * is already forgeable; see mountSecondPreimageAttack() in merkle.ts for that.
  */
 
-import { EMPTY_TREE_ROOT, hashInternal, hashLeaf } from './merkle';
+import { EMPTY_TREE_ROOT, hashInternal, hashLeaf, isSha256Hex } from './merkle';
 
 function largestPowerOfTwoBelow(n: number): number {
   let k = 1;
@@ -125,12 +125,18 @@ export async function verifyConsistencyProof(
   if (!Number.isInteger(m) || !Number.isInteger(n) || m < 1) {
     return fail('Tree sizes must be positive integers.');
   }
+  if (!isSha256Hex(oldRoot) || !isSha256Hex(newRoot) || proof.some((hash) => !isSha256Hex(hash))) {
+    return fail('Roots and proof nodes must be canonical 32-byte SHA-256 digests.');
+  }
   if (m > n) {
     return fail(
       `The log now claims ${n} entries, fewer than the ${m} it had already committed to. A log that shrinks has not appended — it has deleted.`,
     );
   }
   if (m === n) {
+    if (proof.length !== 0) {
+      return fail('An equal-size consistency check must use an empty proof.');
+    }
     return oldRoot === newRoot
       ? {
           ok: true,

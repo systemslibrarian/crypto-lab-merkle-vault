@@ -65,6 +65,8 @@ export interface ProofStep {
 
 export interface InclusionProof {
   leafIndex: number;
+  /** Number of leaves in the committed tree. Required for indexed verification. */
+  leafCount: number;
   leafHash: string;
   siblings: ProofStep[];
   root: string;
@@ -88,9 +90,13 @@ export const EMPTY_TREE_ROOT =
 
 const metadataByRoot = new WeakMap<MerkleNode, TreeMetadata>();
 
+export function isSha256Hex(hex: string): boolean {
+  return /^[0-9a-fA-F]{64}$/.test(hex);
+}
+
 function hexToBytes(hex: string): Uint8Array {
-  if (hex.length % 2 !== 0) {
-    throw new Error('Invalid hex string length.');
+  if (hex.length === 0 || hex.length % 2 !== 0 || !/^[0-9a-fA-F]+$/.test(hex)) {
+    throw new Error('Expected an even-length hexadecimal string.');
   }
   const out = new Uint8Array(hex.length / 2);
   for (let i = 0; i < out.length; i += 1) {
@@ -146,6 +152,9 @@ export async function hashInternal(
   rightHex: string,
   domainSeparation: DomainSeparation = true,
 ): Promise<string> {
+  if (!isSha256Hex(leftHex) || !isSha256Hex(rightHex)) {
+    throw new Error('Expected exactly 32 bytes encoded as 64 hexadecimal characters.');
+  }
   const children = concatBytes(hexToBytes(leftHex), hexToBytes(rightHex));
   return sha256hex(
     domainSeparation ? concatBytes(new Uint8Array([0x01]), children) : children,
@@ -308,6 +317,7 @@ export async function generateProof(
 
   return {
     leafIndex,
+    leafCount: tree.leafCount,
     leafHash: targetLeaf.hash,
     siblings,
     root: tree.root.hash,
@@ -334,7 +344,56 @@ export async function recomputeRoot(proof: InclusionProof): Promise<string> {
 }
 
 export async function verifyProof(proof: InclusionProof): Promise<boolean> {
-  return (await recomputeRoot(proof)) === proof.root;
+  if (!isSha256Hex(proof.leafHash) || !isSha256Hex(proof.root)) return false;
+  if (proof.siblings.some((step) => !isSha256Hex(step.hash))) return false;
+  try {
+    return (await recomputeRoot(proof)) === proof.root;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Verify a numbered leaf in a tree of a trusted size and odd-node convention.
+ * Unlike verifyProof(), this derives every left/right/self-copy expectation
+ * from (leafIndex, leafCount, oddMode) instead of trusting prover side flags.
+ */
+export async function verifyIndexedProof(proof: InclusionProof): Promise<boolean> {
+  if (
+    !Number.isInteger(proof.leafIndex) ||
+    !Number.isInteger(proof.leafCount) ||
+    proof.leafCount < 1 ||
+    proof.leafIndex < 0 ||
+    proof.leafIndex >= proof.leafCount ||
+    (proof.oddMode !== 'promote' && proof.oddMode !== 'duplicate')
+  ) {
+    return false;
+  }
+
+  let index = proof.leafIndex;
+  let width = proof.leafCount;
+  let stepIndex = 0;
+  while (width > 1) {
+    const isUnpairedLast = width % 2 === 1 && index === width - 1;
+    if (isUnpairedLast && proof.oddMode === 'promote') {
+      index = Math.floor(index / 2);
+      width = Math.ceil(width / 2);
+      continue;
+    }
+
+    const step = proof.siblings[stepIndex];
+    if (!step) return false;
+    const expectedPosition = index % 2 === 0 ? 'right' : 'left';
+    const expectedSelfCopy = isUnpairedLast && proof.oddMode === 'duplicate';
+    if (step.position !== expectedPosition || step.isSelfCopy !== expectedSelfCopy) {
+      return false;
+    }
+    stepIndex += 1;
+    index = Math.floor(index / 2);
+    width = Math.ceil(width / 2);
+  }
+
+  return stepIndex === proof.siblings.length && verifyProof(proof);
 }
 
 export async function tamperLeaf(
@@ -419,6 +478,7 @@ export async function mountSecondPreimageAttack(
 
   const forgedProof: InclusionProof = {
     leafIndex: -1,
+    leafCount: 0,
     leafHash: forgedLeafHash,
     siblings,
     root: tree.root.hash,

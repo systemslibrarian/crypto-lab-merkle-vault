@@ -5,6 +5,7 @@ import {
   hashInternal,
   mountSecondPreimageAttack,
   tamperLeaf,
+  verifyIndexedProof,
   verifyProof,
   type InclusionProof,
   type MerkleNode,
@@ -716,7 +717,7 @@ function renderProofPanel(): string {
           <span aria-hidden="true">${rootsMatch ? '✅' : '❌'}</span>
           ${
             rootsMatch
-              ? 'Byte-for-byte identical — the leaf is proven to be in the committed tree.'
+              ? 'Byte-for-byte identical — the leaf is proven relative to this supplied root. A signature, consensus checkpoint, witness, or gossip establishes whose root it is and whether it is current.'
               : 'The roots differ. This proof leaves membership unverified under the committed root.'
           }
         </p>
@@ -743,6 +744,7 @@ function renderProofPanel(): string {
       </p>
       ${selfCopyWarning}
       <p class="proof-size">This proof supplies ${state.proof.siblings.length} sibling ${state.proof.siblings.length === 1 ? 'hash' : 'hashes'} (${state.proof.siblings.length * 32} bytes) for the selected leaf.</p>
+      <p class="field-hint">Ordinary Merkle proofs provide integrity, not privacy or zero knowledge: the leaf, path directions, and a remote lookup can reveal which record was queried.</p>
     </div>
   `;
 }
@@ -882,7 +884,7 @@ function renderSecondPreimage(): string {
         <p><span class="sp-lbl">Its right child R</span> <span class="mono wrap">${shown.rightChild}</span></p>
         <p><span class="sp-lbl">Forged 64-byte "leaf" L || R</span> <span class="mono wrap" id="sp-payload">${shown.forgedPayloadHex}</span></p>
         <p><span class="sp-lbl">Hashed as a leaf</span> <span class="mono wrap" id="sp-leafhash">${shown.forgedLeafHash}</span></p>
-        <p><span class="sp-lbl">Collides with the node?</span> <span id="sp-collides" class="${shown.collidesWithNode ? 'proof-invalid' : 'proof-valid'}">${shown.collidesWithNode ? 'YES — leaf hash equals the internal node hash' : 'NO — the prefixes keep the two hash spaces disjoint'}</span></p>
+        <p><span class="sp-lbl">Collides with the node?</span> <span id="sp-collides" class="${shown.collidesWithNode ? 'proof-invalid' : 'proof-valid'}">${shown.collidesWithNode ? 'YES — leaf hash equals the internal node hash' : 'NO — distinct prefixed input domains produce different outputs here, under the SHA-256 collision/second-preimage assumption'}</span></p>
         <p><span class="sp-lbl">Sibling hashes supplied</span> <span class="mono">${shown.siblings.length}</span></p>
         <p><span class="sp-lbl">Root the forged proof rebuilds</span> <span class="mono wrap" id="sp-recomputed">${shown.recomputedRoot}</span></p>
         <p><span class="sp-lbl">Root the vault committed to</span> <span class="mono wrap" id="sp-committed">${shown.committedRoot}</span></p>
@@ -891,7 +893,7 @@ function renderSecondPreimage(): string {
         <span aria-hidden="true">${shown.accepted ? '❌' : '✅'}</span>
         ${shown.accepted
           ? 'FORGERY ACCEPTED — verifyProof() returned true for 64 bytes that were never in the list. This is the vulnerability, not a simulation of it.'
-          : 'FORGERY REJECTED — verifyProof() returned false: the forged leaf hashes into a different space, so the climb lands on a different root.'}
+          : 'FORGERY REJECTED — verifyProof() returned false: distinct prefixed input domains produce different outputs here under the SHA-256 collision/second-preimage assumption, so the climb lands on a different root.'}
       </p>
       <p class="field-hint" id="sp-cross">
         Same items, same code, under ${otherLabel}: the forgery is
@@ -1053,6 +1055,7 @@ function renderConsistency(): string {
         ${v.proof.length === 1 ? 'hash' : 'hashes'} — never the log itself. That is what makes
         Certificate Transparency auditable by parties who cannot download 2.8 billion certificates.
       </p>
+      <p class="field-hint">This check is local to the two roots supplied. A malicious log can show different, internally consistent histories to different clients; gossip, independent monitors, or witnesses are needed to make that split view observable.</p>
     </section>
   `;
 }
@@ -1255,13 +1258,14 @@ function renderApp(): void {
         <article class="system-card">
           <h3>C2 - Bitcoin</h3>
           <p>Bitcoin computes a Merkle root over transaction hashes and stores it in the 80-byte block header.</p>
-          <p>Header fields are version, previous block hash, merkle root, timestamp, bits, and nonce. SPV clients verify inclusion with logarithmic-size proofs.</p>
+          <p>Header fields are version, previous block hash, merkle root, timestamp, bits, and nonce. SPV clients verify inclusion with logarithmic-size proofs, but one 80-byte header plus a proof does not authenticate the canonical chain: header-chain work/finality and eclipse resistance are separate checks.</p>
           <div class="flow">version | prev_block | <strong>merkle_root</strong> | timestamp | bits | nonce</div>
         </article>
         <article class="system-card">
           <h3>C3 - Certificate Transparency (RFC 6962)</h3>
           <p>CT logs are append-only Merkle history trees. The signed tree head (STH) is a signed root commitment from a log operator.</p>
           <p>Audit proofs show certificate inclusion. RFC 6962 specifies domain-separated hashes with 0x00 for leaves and 0x01 for internal nodes.</p>
+          <p>Inclusion plus consistency does not prove certificate validity, current status, or absence. Those questions need additional authenticated-map structure and policy checks.</p>
         </article>
       </section>
 
@@ -1306,7 +1310,7 @@ function renderApp(): void {
               <tr><td>Download all data</td><td>O(n)</td><td>No cryptography needed</td></tr>
               <tr><td>Bloom filter</td><td>O(n) space, O(1) query</td><td>Probabilistic, false positives possible</td></tr>
               <tr><td>Merkle inclusion proof</td><td>O(log n)</td><td>Cryptographic, no false positives</td></tr>
-              <tr><td>Verkle proof</td><td>O(1) amortized</td><td>Uses polynomial commitments for smaller proofs; not implemented here</td></tr>
+              <tr><td>Verkle state witness</td><td>Scheme- and workload-dependent</td><td>Polynomial-opening aggregation can reduce per-key overhead, but total bytes still depend on accessed keys, paths, and parameters; setup, proving cost, and cryptographic assumptions are separate. Not implemented here.</td></tr>
             </tbody>
           </table>
         </div>
@@ -1487,7 +1491,7 @@ function renderApp(): void {
 
     state.proof = await generateProof(state.tree, state.selectedLeafIndex);
     state.proofSteps = await computeProofSteps(state.proof);
-    state.proofValid = await verifyProof(state.proof);
+    state.proofValid = await verifyIndexedProof(state.proof);
     state.proofError = null;
     state.walkStep = -1; // show the whole proof; learner can start the walk next
     announce(

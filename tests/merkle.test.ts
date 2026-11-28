@@ -5,7 +5,9 @@ import {
   verifyProof,
   tamperLeaf,
   hashLeaf,
+  hashLeafBytes,
   hashInternal,
+  verifyIndexedProof,
   mountSecondPreimageAttack,
   EMPTY_TREE_ROOT,
   type MerkleTree,
@@ -54,14 +56,11 @@ describe('domain-separated hashing (RFC 6962 §2.1)', () => {
     );
   });
 
-  it('leaf and internal spaces are disjoint (prefixes differ)', async () => {
-    // Same 32-byte payload, different domain prefix => different digest. This
-    // is exactly what defeats the second-preimage / node-confusion attack.
-    const h = await hashLeaf('payload');
-    const asLeaf = await hashLeaf(h);
-    // Interpreting an internal-node concatenation cannot equal a leaf hash of
-    // the same bytes because of the 0x00 vs 0x01 prefix.
-    expect(asLeaf).not.toBe(h);
+  it('tags the same raw child bytes as distinct leaf/internal inputs', async () => {
+    const left = await hashLeaf('left');
+    const right = await hashLeaf('right');
+    const rawChildren = Uint8Array.from((left + right).match(/../g)!.map((h) => parseInt(h, 16)));
+    expect(await hashLeafBytes(rawChildren)).not.toBe(await hashInternal(left, right));
   });
 });
 
@@ -161,6 +160,26 @@ describe('proof generation + verification round-trip', () => {
     const tree = await buildMerkleTree(['a', 'b']);
     await expect(generateProof(tree, 5)).rejects.toThrow();
     await expect(generateProof(tree, -1)).rejects.toThrow();
+  });
+
+  it('indexed verification binds leaf index, size, mode, side flags and path length', async () => {
+    const tree = await buildMerkleTree(['a', 'b', 'c', 'd', 'e']);
+    const proof = await generateProof(tree, 4);
+    expect(await verifyIndexedProof(proof)).toBe(true);
+    expect(await verifyIndexedProof({ ...proof, leafIndex: 3 })).toBe(false);
+    expect(await verifyIndexedProof({ ...proof, leafCount: 6 })).toBe(false);
+    expect(await verifyIndexedProof({ ...proof, oddMode: 'duplicate' })).toBe(false);
+    expect(await verifyIndexedProof({ ...proof, siblings: [...proof.siblings, proof.siblings[0]] })).toBe(false);
+    expect(await verifyIndexedProof({ ...proof, siblings: [] })).toBe(false);
+  });
+
+  it('rejects malformed or non-32-byte digest encodings cleanly', async () => {
+    const proof = await generateProof(await buildMerkleTree(['a', 'b']), 0);
+    for (const bad of ['0g'.repeat(32), '00'.repeat(31), '00'.repeat(33), '0']) {
+      expect(await verifyProof({ ...proof, root: bad })).toBe(false);
+      expect(await verifyProof({ ...proof, siblings: [{ ...proof.siblings[0], hash: bad }] })).toBe(false);
+      await expect(hashInternal(bad, proof.root)).rejects.toThrow(/32 bytes/);
+    }
   });
 });
 

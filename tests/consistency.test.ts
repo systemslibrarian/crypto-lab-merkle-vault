@@ -63,6 +63,12 @@ describe('consistency (append-only) proofs', () => {
     expect(check.ok).toBe(true);
   });
 
+  it('rejects malformed digests and extra proof nodes at equal size', async () => {
+    const root = await rootOf(LOG.slice(0, 3));
+    expect((await verifyConsistencyProof(3, 3, 'not-a-digest', 'not-a-digest', [])).ok).toBe(false);
+    expect((await verifyConsistencyProof(3, 3, root, root, [root])).ok).toBe(false);
+  });
+
   it('verifies every prefix of every log size up to 20', async () => {
     const entries = LOG.concat(Array.from({ length: 12 }, (_, i) => `extra ${i}`));
     for (let n = 1; n <= 20; n += 1) {
