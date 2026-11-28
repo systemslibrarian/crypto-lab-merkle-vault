@@ -91,7 +91,7 @@ export const EMPTY_TREE_ROOT =
 const metadataByRoot = new WeakMap<MerkleNode, TreeMetadata>();
 
 export function isSha256Hex(hex: string): boolean {
-  return /^[0-9a-fA-F]{64}$/.test(hex);
+  return typeof hex === 'string' && hex.length === 64 && /^[0-9a-fA-F]+$/.test(hex);
 }
 
 function hexToBytes(hex: string): Uint8Array {
@@ -330,7 +330,10 @@ export async function generateProof(
 /** Replay a proof's climb, returning the root it actually reconstructs. */
 export async function recomputeRoot(proof: InclusionProof): Promise<string> {
   const ds = proof.domainSeparation ?? true;
-  let currentHash = proof.leafHash;
+  if (!isSha256Hex(proof.leafHash)) {
+    throw new Error('Expected a 32-byte leaf digest.');
+  }
+  let currentHash = proof.leafHash.toLowerCase();
 
   for (const sibling of proof.siblings) {
     if (sibling.position === 'left') {
@@ -347,7 +350,7 @@ export async function verifyProof(proof: InclusionProof): Promise<boolean> {
   if (!isSha256Hex(proof.leafHash) || !isSha256Hex(proof.root)) return false;
   if (proof.siblings.some((step) => !isSha256Hex(step.hash))) return false;
   try {
-    return (await recomputeRoot(proof)) === proof.root;
+    return (await recomputeRoot(proof)) === proof.root.toLowerCase();
   } catch {
     return false;
   }
