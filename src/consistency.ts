@@ -128,6 +128,8 @@ export async function verifyConsistencyProof(
   if (!isSha256Hex(oldRoot) || !isSha256Hex(newRoot) || proof.some((hash) => !isSha256Hex(hash))) {
     return fail('Roots and proof nodes must be canonical 32-byte SHA-256 digests.');
   }
+  const oldDigest = oldRoot.toLowerCase();
+  const newDigest = newRoot.toLowerCase();
   if (m > n) {
     return fail(
       `The log now claims ${n} entries, fewer than the ${m} it had already committed to. A log that shrinks has not appended — it has deleted.`,
@@ -137,21 +139,21 @@ export async function verifyConsistencyProof(
     if (proof.length !== 0) {
       return fail('An equal-size consistency check must use an empty proof.');
     }
-    return oldRoot === newRoot
+    return oldDigest === newDigest
       ? {
           ok: true,
-          reconstructedOldRoot: oldRoot,
-          reconstructedNewRoot: newRoot,
+          reconstructedOldRoot: oldDigest,
+          reconstructedNewRoot: newDigest,
           reason: '',
         }
       : fail('Same tree size but a different root: the log rewrote history in place.');
   }
 
-  let path = proof.slice();
+  let path = proof.map(hash => hash.toLowerCase());
   if (isPowerOfTwo(m)) {
     // RFC 9162: when m is a power of two the old root is itself the first node
     // on the path, and the log omits it because the auditor already has it.
-    path = [oldRoot, ...path];
+    path = [oldDigest, ...path];
   }
   if (path.length === 0) {
     return fail('Empty consistency proof for a tree that grew.');
@@ -188,7 +190,7 @@ export async function verifyConsistencyProof(
   if (sn !== 0) {
     return fail('Consistency proof is too short to reach the new root.');
   }
-  if (fr !== oldRoot) {
+  if (fr !== oldDigest) {
     return {
       ok: false,
       reconstructedOldRoot: fr,
@@ -199,7 +201,7 @@ export async function verifyConsistencyProof(
         ' entries are not the entries the log published before.',
     };
   }
-  if (sr !== newRoot) {
+  if (sr !== newDigest) {
     return {
       ok: false,
       reconstructedOldRoot: fr,
