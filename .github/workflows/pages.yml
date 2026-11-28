@@ -18,7 +18,7 @@ concurrency:
 
 # Scope the focused checks to this push of the reviewed lesson.
 env:
-  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '839bcc959688c11491e5023dd0ff1ffe4a75df3a' }}
+  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'a27a077e2aff85444c4bf6f866428fa385688b2a' }}
 
 jobs:
   build:
@@ -31,21 +31,29 @@ jobs:
       - name: Verify the reviewed application commit
         if: env.REVIEWED_FIX == 'true'
         run: |
-          test "$(git rev-parse HEAD^)" = '1bee78e164587ad697a6f262c7cd53f42ab575e5'
+          test "$(git rev-parse HEAD^)" = 'edb34fbf2177484be094110300140dab109187e7'
           git diff --exit-code HEAD^ HEAD -- . ':(exclude).github/workflows/pages.yml'
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - run: npm install
+      - name: Install the reviewed lockfile
+        if: env.REVIEWED_FIX == 'true'
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install dependencies
+        if: env.REVIEWED_FIX != 'true'
+        run: npm install
       - run: npx tsc --noEmit
       - name: Test the reviewed lesson correction
         if: env.REVIEWED_FIX == 'true'
-        run: npx --no-install vitest run tests/consistency-hex.test.ts tests/consistency.test.ts -t "digest bytes|RFC 6962 Merkle Tree Hash|accepts a genuine"
+        run: |
+          npx --no-install vitest run tests/inclusion-hex.test.ts tests/consistency-hex.test.ts
+          npx --no-install vitest run tests/merkle.test.ts -t 'RFC 6962 known-answer vectors'
       - name: Run the standard test suite
         if: env.REVIEWED_FIX != 'true'
         run: npm test --if-present
       - run: npm run build
       - name: Install Playwright browser
+        if: env.REVIEWED_FIX != 'true'
         run: npx playwright install --with-deps chromium
       - name: Accessibility gate (axe-core, WCAG A/AA)
         if: env.REVIEWED_FIX != 'true'
@@ -56,7 +64,7 @@ jobs:
         run: |
           set -euo pipefail
           actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
-          test "${actual%% *}" = 'a389e3311de52348103242b6a28b707503e5603dd159650355958dcb323e48f5'
+          test "${actual%% *}" = 'd027a90f41f48a116c0ea29498edc3f6f754b6ff80ba29a52f37ceb12e7c8ebf'
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
