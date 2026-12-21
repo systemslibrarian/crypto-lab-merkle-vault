@@ -1072,6 +1072,78 @@ button.tree-node:hover {
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Student Challenge — the shared panel brings its own stylesheet and reads the
+   --student-* names below. They point at this lab's own colours.
+--------------------------------------------------------------------------- */
+
+.page > .challenge-callout {
+  margin: 0;
+  background: color-mix(in oklab, var(--accent) 12%, var(--surface));
+}
+
+.page > .challenge-callout a {
+  color: var(--accent-hover);
+  font-weight: 600;
+}
+
+#challenge {
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent-hover);
+  /* Near-black on the dark theme's gold is 7.29:1, as in the skip link. */
+  --student-accent-ink: #1a1206;
+  --student-bg: var(--code-bg);
+  --student-bg-raised: var(--surface-alt);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface);
+  --student-surface-3: var(--surface-alt);
+  --student-border: var(--border);
+  --student-border-strong: var(--border-strong);
+  --student-text: var(--text);
+  --student-text-dim: var(--text);
+  --student-text-muted: var(--text-muted);
+  --student-neutral: var(--text);
+  --student-neutral-bg: var(--surface-alt);
+  --student-ok: var(--valid-text);
+  --student-ok-bg: color-mix(in oklab, var(--node-valid) 18%, var(--surface));
+  --student-ok-ink: var(--text);
+  --student-warning: var(--sibling-ink);
+  --student-warning-bg: color-mix(in oklab, var(--sibling) 14%, var(--surface));
+  --student-alarm: var(--invalid-text);
+  --student-alarm-bg: color-mix(in oklab, var(--node-tampered) 22%, var(--surface));
+  --student-alarm-ink: var(--text);
+  --student-display: var(--font-display);
+  /* As wide as the panels above it. */
+  width: calc(100% - 2rem);
+  max-width: 1068px;
+  margin: 0 auto 1.5rem;
+  padding: 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 1.2rem;
+  scroll-margin-top: 5rem;
+}
+
+/* The footer follows the Challenge, as wide as the panels. */
+body > footer {
+  box-sizing: border-box;
+  width: calc(100% - 2rem);
+  max-width: 1068px;
+  margin-inline: auto;
+}
+
+/* This page sets one size on every p. In these two boxes the panel's own size counts. */
+#challenge :is(.student-share, .student-transcript) p {
+  font-size: inherit;
+}
+
+@media (max-width: 560px) {
+  #challenge {
+    width: calc(100% - 1.5rem);
+    padding: 1rem 0.85rem;
+    border-radius: 1rem;
+  }
+}
+
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {
   width: calc(100% - 2rem);

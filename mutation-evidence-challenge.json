@@ -1,0 +1,256 @@
+{
+  "recordedAt": "2026-12-21T23:54:37.470Z",
+  "testFile": "tests/second-preimage-challenge.test.ts",
+  "sourceSha256": "abe4133a1ad0b022697157b20bbe47baedbd76cabb2e3e535dd08591557226ad",
+  "baselineArtifactSha256": "aa0eb5460c1813a555cf43217376b5fbbe6d3e09bfae4a786416d7a7a2070211",
+  "restoredArtifactSha256": "aa0eb5460c1813a555cf43217376b5fbbe6d3e09bfae4a786416d7a7a2070211",
+  "mutations": [
+    {
+      "name": "the naive decision is ignored",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "4b76e958eb88ae303e862ca5311d97031fc4e563020f4ff2bd8bdb930f9c4369",
+      "failedTest": "needs an accepting naive verifier, a new item and an RFC 6962 refusal, each on its own"
+    },
+    {
+      "name": "an item from the list counts as a new item",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "6ed03a3fce95e2d7e16f107336ccfe58b1027309f64df3bdfc9726298d434380",
+      "failedTest": "needs an accepting naive verifier, a new item and an RFC 6962 refusal, each on its own"
+    },
+    {
+      "name": "only the given item counts as an item from the list",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "648824641563ac9a564094fb7706efd08b3c47b23a8d61347fb72a863e177c24",
+      "failedTest": "needs an accepting naive verifier, a new item and an RFC 6962 refusal, each on its own"
+    },
+    {
+      "name": "the RFC 6962 decision is ignored",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "263998b6d1110cf4fdd33ade52af8bedc6881dac9ed1fdc33be602fc73c9a908",
+      "failedTest": "needs an accepting naive verifier, a new item and an RFC 6962 refusal, each on its own"
+    },
+    {
+      "name": "the naive verifier is dropped from the win",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "6a5a6c7fea4d037e34759a0d2586515fbfa1a44f8df5c062ed4d7a552201576f",
+      "failedTest": "needs an accepting naive verifier, a new item and an RFC 6962 refusal, each on its own"
+    },
+    {
+      "name": "the new item is dropped from the win",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "402328ef0c26918c0443911e1c53e332b1dba0e1b3ce5914edbf4996745600d2",
+      "failedTest": "needs an accepting naive verifier, a new item and an RFC 6962 refusal, each on its own"
+    },
+    {
+      "name": "the RFC 6962 refusal is dropped from the win",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "ed83f0b7db11940934f45c016bc762b6e9aaa9262ced27041a02eada4433a445",
+      "failedTest": "needs an accepting naive verifier, a new item and an RFC 6962 refusal, each on its own"
+    },
+    {
+      "name": "the naive tree uses the prefixes",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "49fdf43268b564da93e4c9ee3df55547b4711fca812d68acc836ced7c0d0451c",
+      "failedTest": "uses the naive tree that OpenSSL computes and the published RFC 6962 tree"
+    },
+    {
+      "name": "the RFC 6962 tree has no prefixes",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "a391961ea680e6add2491d7f2e37270ebf928bc65577d9b05ca2e89c3e35ec9e",
+      "failedTest": "uses the naive tree that OpenSSL computes and the published RFC 6962 tree"
+    },
+    {
+      "name": "the naive verifier hashes items with a prefix",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "661e18809025d89a5f5238062bc4cf13c88e1df72a374beb631bc953aae6bb60",
+      "failedTest": "judges all three OpenSSL forgeries from one honest proof as computed"
+    },
+    {
+      "name": "the naive verifier hashes nodes with a prefix",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "53d435b9ef8f6d4340838299b0f0e5dd6df0b355270c61784d7f1d9cf9019562",
+      "failedTest": "judges all three OpenSSL forgeries from one honest proof as computed"
+    },
+    {
+      "name": "the answer is not moved to the RFC 6962 tree",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "f7a725e8aa271a0e017446034bd2a2664865e90c15e3e8d57095ebad14b27400",
+      "failedTest": "accepts every honest item in both trees, so a refusal in the RFC 6962 tree means something"
+    },
+    {
+      "name": "the proof is not moved",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "1f2093079c99859f104ba1dbc0c0da7daff3505ea5ded12d32244ecfc64302bc",
+      "failedTest": "accepts every honest item in both trees, so a refusal in the RFC 6962 tree means something"
+    },
+    {
+      "name": "the left half of the tree is not moved",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "21b113988614847bc9a8b1887ecc4555eeae8f0eaf89096f7b7eccd39b73005e",
+      "failedTest": "accepts every honest item in both trees, so a refusal in the RFC 6962 tree means something"
+    },
+    {
+      "name": "the right half of the tree is not moved",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "b61726b0366abbdd53c3a6d7101839006d8f684e4324cc4189fea1c1c8e8f429",
+      "failedTest": "accepts every honest item in both trees, so a refusal in the RFC 6962 tree means something"
+    },
+    {
+      "name": "the two hashes inside a forged item are not moved",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "37401a2d7a94122665f3e1ee062b9675e6a0373013a44f338bb943994647af77",
+      "failedTest": "judges all three OpenSSL forgeries from one honest proof as computed"
+    },
+    {
+      "name": "every game has the same list",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "7df18537b75d9cc4e576c5378a8985920e5a282e23d80b87c250e653177733b9",
+      "failedTest": "makes a new list and a new position for every game"
+    },
+    {
+      "name": "only 256 different items are possible",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "4113a8da5f8f24639d594afa57dd56ef1d3616dcfb4cee42863c85736ca80519",
+      "failedTest": "makes a new list and a new position for every game"
+    },
+    {
+      "name": "the student always gets the first item",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "2c25860d69125dfc96c7b1db319e639eb113669c0a4e18581d883cf2799d12fc",
+      "failedTest": "makes a new list and a new position for every game"
+    },
+    {
+      "name": "the last four positions are never used",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "399291fd05bba8bd8d377633923d923a158726ddc8bdbeefe0709e8345a2edec",
+      "failedTest": "makes a new list and a new position for every game"
+    },
+    {
+      "name": "info() gives a different item",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "1fbd6a97acfd64f27456836da7dabfcc64fcab8c7acacd56cc5ef98e534c4409",
+      "failedTest": "pins the number of items, the free info calls and every value that info() gives"
+    },
+    {
+      "name": "info() gives a proof with one step missing",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "b55860196686b3a368316cab5bf6efb27417241cf4ba1e651e139aea094a4095",
+      "failedTest": "pins the number of items, the free info calls and every value that info() gives"
+    },
+    {
+      "name": "info() gives the wrong side for every step",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "fe780e19551aa9d68521ad1864510730d490e42b266c925ae86d4360f4d83ab9",
+      "failedTest": "pins the number of items, the free info calls and every value that info() gives"
+    },
+    {
+      "name": "info() gives the root of the other tree",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "e61369ed2d50a1bddb333a12c7712bc4fb928ef316691d21ba768cf0fd7380fe",
+      "failedTest": "pins the number of items, the free info calls and every value that info() gives"
+    },
+    {
+      "name": "info() gives the whole list away",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "898e0bee90b2066ded1872cb565531b8875ba2f268e76f460d4916db86bdcd80",
+      "failedTest": "pins the number of items, the free info calls and every value that info() gives"
+    },
+    {
+      "name": "a list of sixteen items",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "7ae5934bbf15704ee6e315b660f181cf6a70ca03bd80e8cd4a1856f5df60ffd6",
+      "failedTest": "pins the number of items, the free info calls and every value that info() gives"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "7155b32ecda688890e1da9ef08a5c7a260859526b4d004e9cf94400f4773cea0",
+      "failedTest": "pins the number of items, the free info calls and every value that info() gives"
+    },
+    {
+      "name": "the call limit is not enforced",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "35a3ec1d4b33e3e0cdb97e743ed61d267120b24f95a7f0ba9d7b5f9cd9626bf5",
+      "failedTest": "stops the game on an argument to info() and on too many calls"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "854ed7d463dabc72d8b49ee438440db62aed8907693b2c41434aa962edade664",
+      "failedTest": "stops the game on an argument to info() and on too many calls"
+    },
+    {
+      "name": "extra entries in a dictionary are ignored",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "3bb50932d14c8012ac234e5209944a18ac1177161a7fb0d5f4bd96ae49add6f8",
+      "failedTest": "stops the game on a wrong return value, with words that say what to change"
+    },
+    {
+      "name": "the names of the entries are not checked",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "429e3094bce516fd3cda1d315b47886a3b4a16f0986666cf7730b387ba86e886",
+      "failedTest": "stops the game on a wrong return value, with words that say what to change"
+    },
+    {
+      "name": "text is quietly turned into an item",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "f8abf8b6e2dbc88418b69a9a969c5a04deb4e9cde56d39b5c5b9bfbc9af2149b",
+      "failedTest": "stops the game on a wrong return value, with words that say what to change"
+    },
+    {
+      "name": "a proof that is not a list counts as empty",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "136e98e40df482d4324a245912d6c08097d32dde8e87421989d86c1098079c2e",
+      "failedTest": "stops the game on a wrong return value, with words that say what to change"
+    },
+    {
+      "name": "any text is accepted as a side",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "20681899241efa61d2249f1b8d0a2332d43c98e68074092172c6ff9513e41351",
+      "failedTest": "stops the game on a wrong return value, with words that say what to change"
+    },
+    {
+      "name": "a hash of any length is accepted",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "605189a964f8c559c5d6ac7d3ee4a7e4b0fa3897f8a690ade637af606ab694b9",
+      "failedTest": "stops the game on a wrong return value, with words that say what to change"
+    },
+    {
+      "name": "the last step of a returned proof is dropped",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "924952cb409dad43c6d5f8aee502b89a2e4a9f8ef5d498165d7dcd06246eccfd",
+      "failedTest": "stops the game on a wrong return value, with words that say what to change"
+    },
+    {
+      "name": "an honest item is explained as accepted by both verifiers",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "a79d76f0119cf3748cc876e76054548166942325488fdea0ca0e205ba013c3ce",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the message shows the wrong root",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "392abb703809f094b57db33479a44645b2ac037a266db6b95f59ec4e8855c274",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the message shows the root of the RFC 6962 tree",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "a5b7905a7e77f14b4a840bf1c20f13656940579b75493cc8ba459c4b0332395f",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the record swaps the RFC 6962 decision",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "a8708d14f0dca3f088e4852453e89b66ca3c0dc08abf340116e3163547f608a8",
+      "failedTest": "records the list, both roots and both decisions after the game"
+    },
+    {
+      "name": "the record says that a new item was in the list",
+      "file": "src/challenge/second-preimage.ts",
+      "artifactSha256": "d1a08a4f9b4a8ced6aea32d78cfa5595a554ffe404ed25d2967b4c457c8af3c9",
+      "failedTest": "records the list, both roots and both decisions after the game"
+    }
+  ],
+  "allKilled": true
+}

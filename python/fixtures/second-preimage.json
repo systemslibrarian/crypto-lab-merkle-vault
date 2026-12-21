@@ -1,0 +1,130 @@
+{
+  "source": "The list holds the eight test inputs of the open-source Merkle tree library transparency-dev/merkle (github.com/transparency-dev/merkle, testonly/constants.go). \"rfc6962_levels\" are the 15 hashes published there, from the leaves to the root. \"naive_levels\" is the same tree without the prefixes that RFC 6962, section 2.1, requires. Each forgery uses the two child hashes of one node above the item at \"position\" as a new 64-byte item, with the rest of the honest proof.",
+  "computed_with": "OpenSSL 3.0.13 30 Jan 2024, one `openssl dgst -sha256` call for every item and node. The hashes with prefixes were compared with the published ones and are equal. No code of this lab or of this kit was used.",
+  "items_hex": [
+    "",
+    "00",
+    "10",
+    "2021",
+    "3031",
+    "40414243",
+    "5051525354555657",
+    "606162636465666768696a6b6c6d6e6f"
+  ],
+  "naive_levels": [
+    [
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "c555eab45d08845ae9f10d452a99bfcb06f74a50b988fe7e48dd323789b88ee3",
+      "76e5424be7e99a38e3b00ce3f78f7b55c2b1f37d719db4ca70cf291c2ccf0a11",
+      "938db8c9f82c8cb58d3f3ef4fd250036a48d26a712753d2fde5abd03a85cabf4",
+      "aed5d0d7bf85a4042c67fcc73fbad18a1cc404c47f417b408dc475138622e390",
+      "86912194063de377f14ee690d64e798822ea3a58d224d8a88a1c255774bc6e5f",
+      "2ed1bad92452df6752ac09877a37fc86ec876010faa7d80765bd5131fb8e0226"
+    ],
+    [
+      "e34d11e6492b90493922a430f217cd993ad07e705b5dceee604ce2201c0b3013",
+      "99b82c1d9b81b5af2f04062f100c846a20a161718334655f9c49b994dd41c0ee",
+      "322d40d94affe3e0437edfd1691bdf34b75d300611a26ead221408b5b6a986b6",
+      "546ae69a70577a192eb44ac1979535ee04f9fc31856f0fc888858e8d22b4222f"
+    ],
+    [
+      "2a995b6a379616a87bfab80c662f3cd569beb40627d132a1b6b1a97cf29b5b09",
+      "f6e9228b22b11cbaabac6d469bcc978bc2add8d2bdbbfc71bca249073fb6ba5f"
+    ],
+    [
+      "03b3e0e5b23746036c9c7185c1fc12bc6f8ff41cc2b97b24fb451f2cc291d2b4"
+    ]
+  ],
+  "rfc6962_levels": [
+    [
+      "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "0298d122906dcfc10892cb53a73992fc5b9f493ea4c9badb27b791b4127a7fe7",
+      "07506a85fd9dd2f120eb694f86011e5bb4662e5c415a62917033d4a9624487e7",
+      "bc1a0643b12e4d2d7c77918f44e0f4f79a838b6cf9ec5b5c283e1f4d88599e6b",
+      "4271a26be0d8a84f0bd54c8c302e7cb3a3b5d1fa6780a40bcce2873477dab658",
+      "b08693ec2e721597130641e8211e7eedccb4c26413963eee6c1e2ed16ffb1a5f",
+      "46f6ffadd3d06a09ff3c5860d2755c8b9819db7df44251788c7d8e3180de8eb1"
+    ],
+    [
+      "fac54203e7cc696cf0dfcb42c92a1d9dbaf70ad9e621f4bd8d98662f00e3c125",
+      "5f083f0a1a33ca076a95279832580db3e0ef4584bdff1f54c8a360f50de3031e",
+      "0ebc5d3437fbe2db158b9f126a1d118e308181031d0a949f8dededebc558ef6a",
+      "ca854ea128ed050b41b35ffc1b87b8eb2bde461e9e3b5596ece6b9d5975a0ae0"
+    ],
+    [
+      "d37ee418976dd95753c1c73862b9398fa2a2cf9b4ff0fdfe8b30cd95209614b7",
+      "6b47aaf29ee3c2af9af889bc1fb9254dabd31177f16232dd6aab035ca39bf6e4"
+    ],
+    [
+      "5dc9da79a70659a9ad559cb701ded9a2ab9d823aad2f4960cfe370eff4604328"
+    ]
+  ],
+  "position": 5,
+  "honest_proof": [
+    {
+      "position": "left",
+      "hash": "938db8c9f82c8cb58d3f3ef4fd250036a48d26a712753d2fde5abd03a85cabf4"
+    },
+    {
+      "position": "right",
+      "hash": "546ae69a70577a192eb44ac1979535ee04f9fc31856f0fc888858e8d22b4222f"
+    },
+    {
+      "position": "left",
+      "hash": "2a995b6a379616a87bfab80c662f3cd569beb40627d132a1b6b1a97cf29b5b09"
+    }
+  ],
+  "forgeries": [
+    {
+      "item_hex": "938db8c9f82c8cb58d3f3ef4fd250036a48d26a712753d2fde5abd03a85cabf4aed5d0d7bf85a4042c67fcc73fbad18a1cc404c47f417b408dc475138622e390",
+      "proof": [
+        {
+          "position": "right",
+          "hash": "546ae69a70577a192eb44ac1979535ee04f9fc31856f0fc888858e8d22b4222f"
+        },
+        {
+          "position": "left",
+          "hash": "2a995b6a379616a87bfab80c662f3cd569beb40627d132a1b6b1a97cf29b5b09"
+        }
+      ],
+      "rfc6962_item_hex": "bc1a0643b12e4d2d7c77918f44e0f4f79a838b6cf9ec5b5c283e1f4d88599e6b4271a26be0d8a84f0bd54c8c302e7cb3a3b5d1fa6780a40bcce2873477dab658",
+      "rfc6962_proof": [
+        {
+          "position": "right",
+          "hash": "ca854ea128ed050b41b35ffc1b87b8eb2bde461e9e3b5596ece6b9d5975a0ae0"
+        },
+        {
+          "position": "left",
+          "hash": "d37ee418976dd95753c1c73862b9398fa2a2cf9b4ff0fdfe8b30cd95209614b7"
+        }
+      ],
+      "rfc6962_rebuilt_root": "b2a563c0d8d599f30cbde4bda4c07426272e274e772dd6d7ac9f04f94ef88bb3"
+    },
+    {
+      "item_hex": "322d40d94affe3e0437edfd1691bdf34b75d300611a26ead221408b5b6a986b6546ae69a70577a192eb44ac1979535ee04f9fc31856f0fc888858e8d22b4222f",
+      "proof": [
+        {
+          "position": "left",
+          "hash": "2a995b6a379616a87bfab80c662f3cd569beb40627d132a1b6b1a97cf29b5b09"
+        }
+      ],
+      "rfc6962_item_hex": "0ebc5d3437fbe2db158b9f126a1d118e308181031d0a949f8dededebc558ef6aca854ea128ed050b41b35ffc1b87b8eb2bde461e9e3b5596ece6b9d5975a0ae0",
+      "rfc6962_proof": [
+        {
+          "position": "left",
+          "hash": "d37ee418976dd95753c1c73862b9398fa2a2cf9b4ff0fdfe8b30cd95209614b7"
+        }
+      ],
+      "rfc6962_rebuilt_root": "5ca61eba75b000830d865fbc016b956f9796b355cfb2a91555bd9f3b908e63f2"
+    },
+    {
+      "item_hex": "2a995b6a379616a87bfab80c662f3cd569beb40627d132a1b6b1a97cf29b5b09f6e9228b22b11cbaabac6d469bcc978bc2add8d2bdbbfc71bca249073fb6ba5f",
+      "proof": [],
+      "rfc6962_item_hex": "d37ee418976dd95753c1c73862b9398fa2a2cf9b4ff0fdfe8b30cd95209614b76b47aaf29ee3c2af9af889bc1fb9254dabd31177f16232dd6aab035ca39bf6e4",
+      "rfc6962_proof": [],
+      "rfc6962_rebuilt_root": "2f7c138f92fb17ed25bb0da30d32fbe1e748e7872de0abe1ba307f48070c088d"
+    }
+  ]
+}

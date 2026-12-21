@@ -9,7 +9,7 @@ crypto-lab-merkle-vault implements binary Merkle trees and inclusion proofs usin
 
 The live tree is **drawn** — SVG connector lines run from every parent node to its two children — and generating a proof **highlights the exact sibling consumed at each level** as the target leaf climbs to the root. A step-by-step **"walk the proof"** mode advances one level at a time, showing the running hash, the sibling being combined, and the resulting parent, with the corresponding tree nodes lighting up in sync — so O(log n) siblings become an internalized mechanism rather than a text list. When the climb reaches the top, the recomputed root and the committed root are shown **side by side and asserted equal byte-for-byte** (turning green on a match, red after a tamper) instead of a bare "VALID" line.
 
-**The second-preimage attack is mounted, not described.** A domain-separation toggle rebuilds the same items under the naive convention — `leaf = SHA-256(data)`, `node = SHA-256(L || R)`, no prefixes — and then runs the attack the prefixes exist to stop. Take the internal node above leaves 0 and 1: its 64 raw child bytes `L || R` are themselves a valid leaf payload whose leaf hash *is* that node's hash. Presented with the sibling path from that node upward, the ordinary side-flag replay `verifyProof()` rebuilds the genuine committed root for 64 bytes that were never in the list. The page shows the impersonated node, the forged payload, its leaf hash, the collision check, the recomputed root, and the verifier's own verdict — then the identical computation under RFC 6962, where distinct prefixed input domains make the same structural substitution fail under the SHA-256 collision/second-preimage assumption. One byte of prefix is the entire difference, and both outcomes are computed on every render. Normal numbered-leaf checks use `verifyIndexedProof()`, which derives the path from the claimed index, tree size, and odd-node convention.
+**The second-preimage attack is mounted, not described.** A domain-separation toggle rebuilds the same items under the naive convention — `leaf = SHA-256(data)`, `node = SHA-256(L || R)`, no prefixes — and then runs the attack the prefixes exist to stop. Take the internal node above leaves 0 and 1: its 64 raw child bytes `L || R` are themselves a valid leaf payload whose leaf hash *is* that node's hash. Presented with the sibling path from that node upward, the ordinary side-flag replay `verifyProof()` rebuilds the genuine committed root for 64 bytes that were never in the list. The page shows the impersonated node, the forged payload, its leaf hash, the collision check, the recomputed root, and the verifier's own verdict — then the identical computation under RFC 6962, where distinct prefixed input domains make the same structural substitution fail under the SHA-256 collision/second-preimage assumption. One byte of prefix is the entire difference, and both outcomes are computed on every render. Normal numbered-leaf checks use `verifyIndexedProof()`, which derives the path from the claimed index, tree size, and odd-node convention. In the **Challenge**, students write this forgery themselves in Python and measure how often it works.
 
 **Consistency (append-only) proofs.** An inclusion proof says an item is in the tree you published; it says nothing about whether today's tree is last week's tree plus new entries. The RFC 6962 §2.1.2 consistency proof is the check a log auditor actually runs, and it now has its own panel: choose what the log operator did between the two published roots — append honestly, rewrite an old entry, delete one, or reorder two — and the RFC 9162 verification algorithm runs against the old root the auditor already holds. Every tampering case still *grows* the log, so nothing is caught merely because the size shrank. The panel prints the old and new roots, the O(log n) proof hashes, and the roots the replay actually rebuilds, each flagged against the root it is supposed to equal — so a rejection shows its own reasoning instead of asserting a verdict.
 
@@ -43,6 +43,47 @@ go there for *what a proof does and does not entitle you to believe*.
 
 Enter up to 16 items (or use the library catalog, Git commits, or transaction presets), build the tree with real SHA-256, select any leaf, and generate an inclusion proof. The tree is drawn with parent→child connector lines, and generating a proof highlights the sibling pulled in at each level. Press **"Walk the proof"** to climb one level at a time — the running hash, the sibling being combined, and the resulting parent are shown while the matching tree nodes light up. At the top, the recomputed root is asserted equal to the committed root byte-for-byte. Click "Tamper leaf" to modify one item and watch the root change, the highlighted proof path flag as tampered, and the equality assertion turn red. The gated **Advanced** subsection exposes the odd-node convention (RFC 6962 promote vs Bitcoin duplicate): in Bitcoin mode a proof that lands on a self-copied position is flagged as an "odd-leaf duplication leak," and the live malleability panel recomputes `root([a,b,c])` vs `root([a,b,c,c])` under both conventions. The proof size calculator shows how O(log n) scales to billions of items.
 
+## Challenge: Forge an Item in Python
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-merkle-vault/#challenge) lets
+students write and run Python in the page. It has one exercise, at beginner level: make the naive
+verifier accept an item that was never in the list. The naive verifier is the one without domain
+separation in Section B2.
+
+| What the program receives | What it must return |
+| --- | --- |
+| one item from a list of eight, its honest proof (three steps) and the root of the naive tree | an item that was never in the list, and a proof that leads from it to the same root |
+
+Every game makes a new list of eight random items and picks one of them at random. A game is won
+only when all of these are true:
+
+1. The naive verifier accepts the item and the proof for the root of that game.
+2. The item was never in the list.
+3. The RFC 6962 verifier refuses the same forgery.
+
+For the third check, the game builds a second tree from the same list with the RFC 6962 prefixes.
+It replaces every hash in the answer with the hash at the same place in that tree. An honest
+answer is accepted in both trees, so a refusal in the second one means something.
+
+Neither verifier in the game checks how many steps a proof has. A verifier that also knows the size
+of the list, such as `verifyIndexedProof()`, refuses the shorter proof. The prefixes stop the
+forgery even when the verifier does not know the size.
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval.
+The worked solution wins every game. The starter wins none, and neither does a program that
+returns the right 64 bytes but keeps the first step of the honest proof. A program that ignores
+the side of the first hash wins about half of its games. An exception, a wrong return type or a
+timeout stops the run as an error and is never counted as a win. The result is about this lab's
+small tree without prefixes, not about SHA-256 or RFC 6962.
+
+The trees and the verifier are the same ones the exhibits use, in `src/merkle.ts`. The rules of the
+game are in `src/challenge/second-preimage.ts`. Python runs in the browser with Pyodide, which is
+served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `merkle-vault-python-kit.zip`, which plays the same game on
+your own computer. It needs Python 3.10 or newer and nothing else. Its source is in
+[`python/`](python/), with its own [README](python/README.md).
+
 ## What Can Go Wrong
 
 - Missing domain separation: without 0x00/0x01 prefixes, an internal node hash can be presented as a leaf hash, constructing a valid-looking proof for data not in the tree (second preimage attack on tree structure). **You can run this on the page** — flip the convention to "No domain separation" and the forged 64-byte payload is accepted by the real verifier; flip it back and the same payload is refused.
@@ -66,10 +107,31 @@ git clone https://github.com/systemslibrarian/crypto-lab-merkle-vault
 cd crypto-lab-merkle-vault
 npm install
 npm run dev      # dev server
-npm test         # crypto unit tests (KATs, round-trip, forgery, CVE-2012-2459, second-preimage, consistency, fuzz)
-npm run build    # tsc --noEmit + vite build
-npm run test:a11y  # Playwright: WCAG A/AA gate (axe-core) + e2e/demo.spec.ts behaviour gate
 ```
+
+## Build & Verify
+
+```bash
+npm test                          # crypto unit tests (KATs, round-trip, forgery, CVE-2012-2459, second-preimage, consistency, fuzz), then the Python kit tests
+npm run build                     # tsc --noEmit + vite build
+npm run test:a11y                 # Playwright: WCAG A/AA gate (axe-core) + e2e/demo.spec.ts behaviour gate + the Challenge
+npm run test:challenge-mutations  # proves that the Challenge tests notice a broken rule
+```
+
+- **80 unit tests**, 15 of them for the Challenge.
+- **10 tests for the Python kit**, which has its own separate Python version of both trees and both
+  verifiers. They need Python 3.10 or newer.
+- **28 browser tests**, 12 of them for the Challenge. The Challenge tests run the starter, the
+  solution and several wrong programs with real Python in the page. They also check the finished
+  panel for accessibility problems on a desktop, a phone and a small phone screen.
+- **41 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one
+  changes the production build and makes a named test fail. The measured hashes are in
+  `mutation-evidence-challenge.json`.
+
+`python/fixtures/second-preimage.json` holds the trees and forgeries that the page and the kit must
+both judge in the same way. They were computed with the OpenSSL command line, not with this lab's
+code. The tree with prefixes equals the eight-item RFC 6962 test tree published in the open-source
+library [transparency-dev/merkle](https://github.com/transparency-dev/merkle/blob/main/testonly/constants.go).
 
 ## Related Demos
 

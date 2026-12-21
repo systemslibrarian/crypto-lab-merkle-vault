@@ -19,6 +19,7 @@ import {
   verifyConsistencyProof,
   type ConsistencyCheck,
 } from './consistency';
+import { mountMerkleVaultChallenge } from './student-challenge';
 
 interface Preset {
   key: string;
@@ -1116,6 +1117,7 @@ function renderApp(): void {
           <p class="cl-hero-why-text">Merkle proofs let a client confirm one record belongs to a massive dataset by checking only a handful of hashes — the backbone of Git, Bitcoin, and Certificate Transparency. Domain separation is what stops the second-preimage forgery.</p>
         </aside>
       </header>
+      <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
       <p class="scope-note" id="scope-note">
         <strong>Where this sits:</strong> the Vault is about the <em>structure</em> — the drawn tree, one
@@ -1316,11 +1318,6 @@ function renderApp(): void {
         </div>
       </section>
     </main>
-<footer style="margin-top:3rem;padding:2rem 1rem;border-top:1px solid rgba(128,128,128,.25);text-align:center;font-size:.85rem;line-height:1.9;opacity:.85;font-family:ui-monospace,Menlo,Consolas,monospace">
-  <div><strong>Related demos:</strong> <a href="https://systemslibrarian.github.io/crypto-lab-babel-hash/" style="color:#35d6bb">babel-hash</a> &middot; <a href="https://systemslibrarian.github.io/crypto-lab-hash-zoo/" style="color:#35d6bb">hash-zoo</a> &middot; <a href="https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/" style="color:#35d6bb">sphincs-ledger</a> &middot; <a href="https://systemslibrarian.github.io/crypto-lab-lms-ledger/" style="color:#35d6bb">lms-ledger</a> &middot; <a href="https://systemslibrarian.github.io/crypto-lab-collision-vault/" style="color:#35d6bb">collision-vault</a></div>
-  <div style="margin-top:.5rem"><a href="https://github.com/systemslibrarian/crypto-lab-merkle-vault" style="color:#35d6bb">Source on GitHub</a> &middot; <a href="https://crypto-lab.systemslibrarian.dev/" style="color:#35d6bb">More crypto-lab demos</a></div>
-  <div style="margin-top:.75rem;opacity:.75">&ldquo;So whether you eat or drink or whatever you do, do it all for the glory of God.&rdquo; &mdash; 1 Corinthians 10:31</div>
-</footer>
   `;
 
   const themeToggle = document.querySelector<HTMLButtonElement>('#theme-toggle');
@@ -1732,4 +1729,21 @@ async function bootstrap(): Promise<void> {
   renderApp();
 }
 
-bootstrap();
+/** Add the Challenge panel and keep links to it working. Older links use two other names. */
+function openChallenge(): void {
+  const challenge = document.getElementById('challenge');
+  if (!challenge) return;
+  mountMerkleVaultChallenge(challenge);
+  const followLink = (): void => {
+    if (location.hash === '#student-adversary' || location.hash === '#attack-challenge') {
+      history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+    }
+    if (location.hash === '#challenge') challenge.scrollIntoView({ block: 'start' });
+  };
+  followLink();
+  window.addEventListener('hashchange', followLink);
+}
+
+// The exhibits are drawn after the first hash computation, and the Challenge sits below them.
+// Adding it afterwards lets a link straight to #challenge scroll to the right place.
+bootstrap().then(openChallenge);

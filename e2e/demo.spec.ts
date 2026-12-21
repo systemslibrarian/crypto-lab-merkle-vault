@@ -349,3 +349,25 @@ test('leaf-count calculator preserves edits and labels its maximum sibling bytes
   await expect(input).toHaveValue('17');
   await expect(output).toContainText('Maximum sibling-hash bytes: 160');
 });
+
+test('using the exhibits keeps the program in the Challenge and its result', async ({ page }) => {
+  await gotoLab(page);
+  const code = page.locator('#student-code');
+  const program = '# my own program\ndef forge(oracle) -> dict:\n    return {"item": b"", "proof": []}\n';
+  await code.fill(program);
+  await page.locator('#student-run').click();
+  const state = page.locator('#student-state');
+  await expect(state).toHaveAttribute('data-state', 'complete', { timeout: 60_000 });
+
+  // Each of these clicks draws the exhibits again.
+  await page.locator('[data-ds-mode="rfc6962"]').click();
+  await page.locator('#build-tree').click();
+  await page.locator('#generate-proof').click();
+  await page.locator('#tamper-leaf').click();
+  await expect(page.locator('#restore-tree')).toBeEnabled();
+
+  await expect(code).toHaveValue(program);
+  await expect(state).toHaveAttribute('data-state', 'complete');
+  await expect(page.locator('#student-losses')).toHaveText('10');
+  await expect(page.locator('footer')).toHaveCount(1);
+});
