@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T13:32:38.706863+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.17487/RFC6962",
+      "crossrefDoi": "10.17487/rfc6962",
+      "title": "Certificate Transparency",
+      "authors": [
+        "B. Laurie",
+        "A. Langley",
+        "E. Kasper"
+      ],
+      "year": 2013,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc6962",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC6962",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc6962.txt",
+      "catalogId": "CL30825",
+      "catalogRowAtCheck": 57152,
+      "citation": "B. Laurie, A. Langley, E. Kasper. Certificate Transparency. RFC 6962, 2013."
+    },
+    {
+      "catalogId": "CL18621",
+      "catalogRowAtCheck": 43654,
+      "doi": "10.6028/NIST.FIPS.180-4",
+      "crossrefDoi": "10.6028/nist.fips.180-4",
+      "title": "Secure hash standard",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": "2015",
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
+      "note": null
+    }
+  ]
+}
