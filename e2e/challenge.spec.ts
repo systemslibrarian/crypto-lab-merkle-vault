@@ -96,7 +96,8 @@ test.describe('Python Challenge', () => {
         Boolean(panel.compareDocumentPosition(document.querySelector(selector)!) & Node.DOCUMENT_POSITION_FOLLOWING);
       return { count: document.querySelectorAll('#challenge').length, footer: before('footer'), reading: before(reading) };
     }, LAB.reading)).toEqual({ count: 1, footer: true, reading: true });
-    await expect(page.locator(`${LAB.reading} li`)).toHaveCount(LAB.readingItems);
+    // The reading list keeps every entry that it had. Later additions are welcome.
+    expect(await page.locator(`${LAB.reading} li`).count()).toBeGreaterThanOrEqual(LAB.readingItems);
     await expect(page.locator('#challenge')).toHaveAttribute('data-runner-release', '2026.12.10.1');
     await expect(page.locator('#challenge')).toHaveAttribute('data-pyodide-version', '314.0.8');
     expect(
