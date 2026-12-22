@@ -8,6 +8,7 @@ The exercise is read from the file name. Add --exercise to choose it yourself.
 """
 
 import argparse
+import asyncio
 import copy
 import inspect
 import math
@@ -58,7 +59,7 @@ def as_sent(value, depth=0):
     if isinstance(value, int):
         number = int.__int__(value)
         if abs(number) > 2**53 - 1:
-            raise ValueError(f"The number {number} is too large to send; send bytes instead, e.g. value.to_bytes(16, 'big').")
+            raise ValueError(f"The number {number} is too large to send; send bytes instead, e.g. value.to_bytes({max(16, (abs(number).bit_length() + 7) // 8)}, 'big').")
         return number
     if isinstance(value, float):
         number = float.__float__(value)
@@ -74,14 +75,18 @@ def as_sent(value, depth=0):
         if not all(isinstance(key, str) for key in dict.keys(value)):
             raise TypeError("Dictionary keys must be plain strings, such as 'message' and 'tag'.")
         return {str.__str__(key): as_sent(item, depth + 1) for key, item in dict.items(value)}
+    if inspect.iscoroutine(value):
+        value.close()
+        raise TypeError("You passed or returned a coroutine. In an async program, write await before every oracle call.")
     raise TypeError(f"The lab cannot send a value of type {type(value).__name__}. Use bytes, int, str, list or dict.")
 
 
-def open_oracle(game):
+def open_oracle(game, awaited=False):
     """Return the `oracle` that your program receives, and a list of the errors it causes.
 
     As on the page, `oracle` has the methods of this game and nothing else, and the first
-    broken rule ends the game, even when your program catches the error.
+    broken rule ends the game, even when your program catches the error. A program that
+    starts with "async def" gets methods to await.
     """
     names = [name for name in dir(game) if not name.startswith("_") and name != "finish" and callable(getattr(game, name))]
     errors = []
@@ -106,8 +111,12 @@ def open_oracle(game):
                     errors.append(error)
             raise errors[0]
 
-        call.__name__, call.__doc__ = name, method.__doc__
-        setattr(Oracle, name, staticmethod(call))
+        async def call_later(*arguments):
+            return call(*arguments)
+
+        offered = call_later if awaited else call
+        offered.__name__, offered.__doc__ = name, method.__doc__
+        setattr(Oracle, name, staticmethod(offered))
 
     for name in names:
         add(name)
@@ -117,17 +126,22 @@ def open_oracle(game):
 def play(program, exercise):
     """Play one fresh game and return its result."""
     game = lab.create_game(exercise)
-    oracle, errors = open_oracle(game)
+    oracle, errors = open_oracle(game, awaited=inspect.iscoroutinefunction(program))
     try:
         if program.__name__ == "build_input" and not inspect.signature(program).parameters:
             program.__globals__["oracle"] = oracle
             answer = program()
         else:
             answer = program(oracle)
+        if inspect.iscoroutine(answer):  # a program that starts with "async def"
+            answer = asyncio.run(answer)
     except SystemExit:
         raise RuntimeError("your program called exit(): return an answer instead") from None
     if errors:
         raise errors[0]
+    if program.__name__ == "forge" and isinstance(answer, tuple) and len(answer) == 2:
+        if not all(isinstance(value, bytes) for value in answer):
+            raise TypeError("forge(oracle) must return tuple[bytes, bytes]: (message, tag).")
     return game.finish(as_sent(answer))
 
 

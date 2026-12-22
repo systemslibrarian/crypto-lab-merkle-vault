@@ -1136,6 +1136,9 @@ body > footer {
   font-size: inherit;
 }
 
+/* Many code fonts draw ->, <= and == as one sign, which a beginner cannot type. */
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+
 @media (max-width: 560px) {
   #challenge {
     width: calc(100% - 1.5rem);
