@@ -717,7 +717,7 @@ textarea:focus-visible,
   margin-right: 0.35rem;
 }
 
-/* "Where this sits" scope note under the hero */
+/* "Where this sits" scope note, the last thing in <main>, after the exhibits (the page standard keeps a scope note there) */
 .scope-note {
   margin: 1rem 0 0;
   padding: 0.85rem 1rem;

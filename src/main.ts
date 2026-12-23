@@ -1130,17 +1130,6 @@ function renderApp(): void {
         </ol>
       </nav>
 
-      <p class="scope-note" id="scope-note">
-        <strong>Where this sits:</strong> the Vault is about the <em>structure</em> — the drawn tree, one
-        climb walked level by level with the nodes lighting up as the running hash rises, and the two
-        roots asserted equal byte for byte at the top. If you want proof <em>semantics</em> instead —
-        the trust model of who supplies the root, byte-level hash preimages, RFC 9162 index-based
-        verification, and a real Certificate Transparency entry checked against Google's Argon log —
-        that is
-        <a href="https://systemslibrarian.github.io/crypto-lab-merkle-proofs/">crypto-lab-merkle-proofs</a>.
-        The two labs share a subject and deliberately answer different questions about it.
-      </p>
-
       <section class="panel" id="section-a">
         <h2>Section A: What is a Merkle Tree?</h2>
         <div class="copy-grid">
@@ -1328,6 +1317,17 @@ function renderApp(): void {
           </table>
         </div>
       </section>
+
+      <p class="scope-note" id="scope-note">
+        <strong>Where this sits:</strong> the Vault is about the <em>structure</em> — the drawn tree, one
+        climb walked level by level with the nodes lighting up as the running hash rises, and the two
+        roots asserted equal byte for byte at the top. If you want proof <em>semantics</em> instead —
+        the trust model of who supplies the root, byte-level hash preimages, RFC 9162 index-based
+        verification, and a real Certificate Transparency entry checked against Google's Argon log —
+        that is
+        <a href="https://systemslibrarian.github.io/crypto-lab-merkle-proofs/">crypto-lab-merkle-proofs</a>.
+        The two labs share a subject and deliberately answer different questions about it.
+      </p>
     </main>
   `;
 
@@ -1679,7 +1679,49 @@ function renderApp(): void {
   // Draw parent→child connector lines once the new tree HTML is laid out. Two
   // rAFs so grid layout + any font metrics have settled before we measure boxes.
   requestAnimationFrame(() => requestAnimationFrame(() => drawTreeConnectors()));
+  // The strip was drawn again with the page: mark the exhibit being read once more.
+  markCurrentExhibit();
 }
+
+/**
+ * The exhibit strip marks the exhibit being read with aria-current="true" (underlined in the accent):
+ * the last exhibit, or the Challenge, whose top has passed the line just under the sticky top bar.
+ * Below the end of the Challenge (Further reading and the footer) no link is marked.
+ * The strip and the exhibits are drawn again on every render, so both are looked up each time.
+ */
+function markCurrentExhibit(): void {
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip a.exhibit-strip-item'));
+  if (links.length === 0) return;
+  const bar = document.querySelector<HTMLElement>('.cl-topbar');
+  const line = (bar ? bar.getBoundingClientRect().bottom : 0) + 24;
+  let current: HTMLAnchorElement | null = null;
+  let currentBottom = 0;
+  for (const link of links) {
+    const box = document.getElementById(link.hash.slice(1))?.getBoundingClientRect();
+    if (box && box.top <= line) {
+      current = link;
+      currentBottom = box.bottom;
+    }
+  }
+  if (current === links[links.length - 1] && currentBottom <= line) current = null;
+  for (const link of links) {
+    if (link === current) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+}
+
+let exhibitMarkQueued = false;
+function queueExhibitMark(): void {
+  if (exhibitMarkQueued) return;
+  exhibitMarkQueued = true;
+  requestAnimationFrame(() => {
+    exhibitMarkQueued = false;
+    markCurrentExhibit();
+  });
+}
+window.addEventListener('scroll', queueExhibitMark, { passive: true });
+window.addEventListener('resize', queueExhibitMark);
+window.addEventListener('hashchange', queueExhibitMark);
 
 // Redraw connectors when the viewport reflows (columns can shift width/wrap).
 let connectorResizeQueued = false;

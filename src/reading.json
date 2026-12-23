@@ -21,7 +21,7 @@
     "doi": "10.46586/tosc.v2018.i4.197-228",
     "catalogId": "CL2212",
     "checkedUtc": "2026-12-23",
-    "note": "Gives simple proofs, with tight indifferentiability bounds, that a hashing mode, Merkle trees included, is sound when each input to the primitive is made of message bits, chaining-value bits and bits set only by the mode, and the mode meets a few easy-to-check conditions. The 0x00 and 0x01 prefixes are bits of that last kind; Section B2 and the Challenge show the forgery that works when they are left out."
+    "note": "Gives simple proofs, with tight indifferentiability bounds, that a hashing mode, Merkle trees included, is sound when each input to the primitive is made of message bits, chaining-value bits and bits that depend only on the mode and the message length, and the mode meets a few easy-to-check conditions. The 0x00 and 0x01 prefixes are bits of that last kind; Section B2 and the Challenge show the forgery that works when they are left out."
   },
   {
     "label": "Security of Certificate Transparency logs",
@@ -29,7 +29,7 @@
     "doi": "10.1007/978-3-319-45741-3_8",
     "catalogId": "CL10126",
     "checkedUtc": "2026-12-23",
-    "note": "A formal study of secure logging schemes applied to Certificate Transparency, the append-only Merkle log whose consistency check Section B3 runs and whose roots the What Can Go Wrong list says must be signed."
+    "note": "A formal study of secure logging schemes applied to Certificate Transparency, the append-only Merkle log whose consistency check Section B3 runs and whose signed tree heads Section C describes."
   },
   {
     "label": "Position binding without a collision-resistant node hash",

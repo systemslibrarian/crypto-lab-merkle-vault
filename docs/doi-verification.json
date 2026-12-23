@@ -83,7 +83,7 @@
       "publisher": "Springer",
       "pages": "140-158",
       "catalogId": "CL10126",
-      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. OpenAlex has no abstract for this paper, so the note claims no more than the title and points to the lab's own text.",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. OpenAlex has no abstract for this paper, so the note keeps to the title, the Master Catalog's classification of the paper as a proof or model paper (\"proves X.509 (with Merkle tree)\"), and the lab's own text (Sections B3 and C).",
       "citation": "Benjamin Dowling, Felix Günther, Udyani Herath, Douglas Stebila. Secure Logging Schemes and Certificate Transparency. Computer Security - ESORICS 2016, Springer, 2016, pp. 140-158.",
       "checkedUtc": "2026-12-23",
       "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-45741-3_8"
