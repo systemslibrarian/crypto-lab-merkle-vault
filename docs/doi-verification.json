@@ -35,6 +35,76 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
       "note": null
+    },
+    {
+      "doi": "10.1007/3-540-48184-2_32",
+      "title": "A Digital Signature Based on a Conventional Encryption Function",
+      "authors": [
+        "Ralph C. Merkle"
+      ],
+      "year": 1988,
+      "venue": "Advances in Cryptology - CRYPTO '87",
+      "publisher": "Springer",
+      "pages": "369-378",
+      "catalogId": "CL10143",
+      "catalogIdentityStatus": "DOI, title and first author matched the Master Catalog row, which gives no year; the year 1988 is the publication year in OpenAlex. OpenAlex has no abstract for this paper, so the note claims no more than the title and the usual attribution of the Merkle tree to this paper, and points to the lab's own text.",
+      "citation": "Ralph C. Merkle. A Digital Signature Based on a Conventional Encryption Function. Advances in Cryptology - CRYPTO '87, Springer, 1988, pp. 369-378.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-48184-2_32"
+    },
+    {
+      "doi": "10.46586/tosc.v2018.i4.197-228",
+      "title": "Sound Hashing Modes of Arbitrary Functions, Permutations, and Block Ciphers",
+      "authors": [
+        "Joan Daemen",
+        "Bart Mennink",
+        "Gilles Van Assche"
+      ],
+      "year": 2018,
+      "venue": "IACR Transactions on Symmetric Cryptology",
+      "pages": "197-228",
+      "catalogId": "CL2212",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. The note was checked against the OpenAlex abstract.",
+      "citation": "Joan Daemen, Bart Mennink, Gilles Van Assche. Sound Hashing Modes of Arbitrary Functions, Permutations, and Block Ciphers. IACR Transactions on Symmetric Cryptology 2018(4), 2018, pp. 197-228.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2018.i4.197-228"
+    },
+    {
+      "doi": "10.1007/978-3-319-45741-3_8",
+      "title": "Secure Logging Schemes and Certificate Transparency",
+      "authors": [
+        "Benjamin Dowling",
+        "Felix Günther",
+        "Udyani Herath",
+        "Douglas Stebila"
+      ],
+      "year": 2016,
+      "venue": "Computer Security - ESORICS 2016",
+      "publisher": "Springer",
+      "pages": "140-158",
+      "catalogId": "CL10126",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. OpenAlex has no abstract for this paper, so the note claims no more than the title and points to the lab's own text.",
+      "citation": "Benjamin Dowling, Felix Günther, Udyani Herath, Douglas Stebila. Secure Logging Schemes and Certificate Transparency. Computer Security - ESORICS 2016, Springer, 2016, pp. 140-158.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-45741-3_8"
+    },
+    {
+      "doi": "10.1145/3830454.3832730",
+      "title": "The Billion Dollar Merkle Tree",
+      "authors": [
+        "Thomas Coratger",
+        "Dmitry Khovratovich",
+        "Bart Mennink",
+        "Benedikt Wagner"
+      ],
+      "year": 2026,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS 2026)",
+      "pages": "3070-3084",
+      "catalogId": "CL5842",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. The note was checked against the OpenAlex abstract.",
+      "citation": "Thomas Coratger, Dmitry Khovratovich, Bart Mennink, Benedikt Wagner. The Billion Dollar Merkle Tree. ACM SIGSAC Conference on Computer and Communications Security (CCS 2026), 2026, pp. 3070-3084.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3830454.3832730"
     }
   ]
 }

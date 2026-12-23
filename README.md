@@ -133,14 +133,6 @@ both judge in the same way. They were computed with the OpenSSL command line, no
 code. The tree with prefixes equals the eight-item RFC 6962 test tree published in the open-source
 library [transparency-dev/merkle](https://github.com/transparency-dev/merkle/blob/main/testonly/constants.go).
 
-## Related Demos
-
-- [crypto-lab-babel-hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/) - SHA-256, SHA3-256, BLAKE3 internals behind the tree.
-- [crypto-lab-hash-zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/) - Merkle-Damgard hash construction and properties.
-- [crypto-lab-sphincs-ledger](https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/) - SLH-DSA hash-based signatures built on Merkle trees.
-- [crypto-lab-lms-ledger](https://systemslibrarian.github.io/crypto-lab-lms-ledger/) - LMS/HSS stateful hash-based signatures using Merkle authentication paths.
-- [crypto-lab-collision-vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/) - what happens when the underlying hash's collision resistance fails.
-
 ---
 
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
@@ -151,9 +143,28 @@ library [transparency-dev/merkle](https://github.com/transparency-dev/merkle/blo
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original Merkle tree paper.** Ralph C. Merkle. A Digital Signature Based on a Conventional Encryption Function. Advances in Cryptology - CRYPTO '87, Springer, 1988, pp. 369-378. [doi:10.1007/3-540-48184-2_32](https://doi.org/10.1007/3-540-48184-2_32). A signature scheme built from a conventional encryption function, and the paper usually cited for the hash tree that carries Merkle's name: the tree whose root, sibling path and climb this lab draws.
 - **Merkle-tree protocol reference.** B. Laurie, A. Langley, E. Kasper. Certificate Transparency. RFC 6962, 2013. [doi:10.17487/RFC6962](https://doi.org/10.17487/RFC6962). The published Certificate Transparency tree and proof reference. The lab separately identifies its tree-shape conventions.
+- **Why the leaf and node prefixes work.** Joan Daemen, Bart Mennink, Gilles Van Assche. Sound Hashing Modes of Arbitrary Functions, Permutations, and Block Ciphers. IACR Transactions on Symmetric Cryptology 2018(4), 2018, pp. 197-228. [doi:10.46586/tosc.v2018.i4.197-228](https://doi.org/10.46586/tosc.v2018.i4.197-228). Gives simple proofs, with tight indifferentiability bounds, that a hashing mode, Merkle trees included, is sound when each input to the primitive is made of message bits, chaining-value bits and bits set only by the mode, and the mode meets a few easy-to-check conditions. The 0x00 and 0x01 prefixes are bits of that last kind; Section B2 and the Challenge show the forgery that works when they are left out.
+- **Security of Certificate Transparency logs.** Benjamin Dowling, Felix Günther, Udyani Herath, Douglas Stebila. Secure Logging Schemes and Certificate Transparency. Computer Security - ESORICS 2016, Springer, 2016, pp. 140-158. [doi:10.1007/978-3-319-45741-3_8](https://doi.org/10.1007/978-3-319-45741-3_8). A formal study of secure logging schemes applied to Certificate Transparency, the append-only Merkle log whose consistency check Section B3 runs and whose roots the What Can Go Wrong list says must be signed.
+- **Position binding without a collision-resistant node hash.** Thomas Coratger, Dmitry Khovratovich, Bart Mennink, Benedikt Wagner. The Billion Dollar Merkle Tree. ACM SIGSAC Conference on Computer and Communications Security (CCS 2026), 2026, pp. 3070-3084. [doi:10.1145/3830454.3832730](https://doi.org/10.1145/3830454.3832730). Analyses the widely deployed Merkle tree of Plonky3, whose 2-to-1 compression function is neither collision-resistant nor one-way, and proves that hashing the data before they become leaves still makes the tree position-binding. A contrast to this lab, where binding rests on SHA-256 collision resistance and on hashing leaves and inner nodes differently.
 - **SHA-256 hash function.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The defining hash standard for leaf and parent digests.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Merkle Proofs](https://systemslibrarian.github.io/crypto-lab-merkle-proofs/)
+- [Babel Hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/)
+- [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/)
+- [SPHINCS+ Ledger](https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/)
+- [LMS Ledger](https://systemslibrarian.github.io/crypto-lab-lms-ledger/)
+- [Collision Vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/)
+
+<!-- END GENERATED RELATED DEMOS -->

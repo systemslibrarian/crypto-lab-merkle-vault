@@ -1,11 +1,43 @@
 [
   {
+    "label": "Original Merkle tree paper",
+    "citation": "Ralph C. Merkle. A Digital Signature Based on a Conventional Encryption Function. Advances in Cryptology - CRYPTO '87, Springer, 1988, pp. 369-378.",
+    "doi": "10.1007/3-540-48184-2_32",
+    "catalogId": "CL10143",
+    "checkedUtc": "2026-12-23",
+    "note": "A signature scheme built from a conventional encryption function, and the paper usually cited for the hash tree that carries Merkle's name: the tree whose root, sibling path and climb this lab draws."
+  },
+  {
     "citation": "B. Laurie, A. Langley, E. Kasper. Certificate Transparency. RFC 6962, 2013.",
     "doi": "10.17487/RFC6962",
     "catalogId": "CL30825",
     "checkedUtc": "2026-12-21",
     "label": "Merkle-tree protocol reference",
     "note": "The published Certificate Transparency tree and proof reference. The lab separately identifies its tree-shape conventions."
+  },
+  {
+    "label": "Why the leaf and node prefixes work",
+    "citation": "Joan Daemen, Bart Mennink, Gilles Van Assche. Sound Hashing Modes of Arbitrary Functions, Permutations, and Block Ciphers. IACR Transactions on Symmetric Cryptology 2018(4), 2018, pp. 197-228.",
+    "doi": "10.46586/tosc.v2018.i4.197-228",
+    "catalogId": "CL2212",
+    "checkedUtc": "2026-12-23",
+    "note": "Gives simple proofs, with tight indifferentiability bounds, that a hashing mode, Merkle trees included, is sound when each input to the primitive is made of message bits, chaining-value bits and bits set only by the mode, and the mode meets a few easy-to-check conditions. The 0x00 and 0x01 prefixes are bits of that last kind; Section B2 and the Challenge show the forgery that works when they are left out."
+  },
+  {
+    "label": "Security of Certificate Transparency logs",
+    "citation": "Benjamin Dowling, Felix Günther, Udyani Herath, Douglas Stebila. Secure Logging Schemes and Certificate Transparency. Computer Security - ESORICS 2016, Springer, 2016, pp. 140-158.",
+    "doi": "10.1007/978-3-319-45741-3_8",
+    "catalogId": "CL10126",
+    "checkedUtc": "2026-12-23",
+    "note": "A formal study of secure logging schemes applied to Certificate Transparency, the append-only Merkle log whose consistency check Section B3 runs and whose roots the What Can Go Wrong list says must be signed."
+  },
+  {
+    "label": "Position binding without a collision-resistant node hash",
+    "citation": "Thomas Coratger, Dmitry Khovratovich, Bart Mennink, Benedikt Wagner. The Billion Dollar Merkle Tree. ACM SIGSAC Conference on Computer and Communications Security (CCS 2026), 2026, pp. 3070-3084.",
+    "doi": "10.1145/3830454.3832730",
+    "catalogId": "CL5842",
+    "checkedUtc": "2026-12-23",
+    "note": "Analyses the widely deployed Merkle tree of Plonky3, whose 2-to-1 compression function is neither collision-resistant nor one-way, and proves that hashing the data before they become leaves still makes the tree position-binding. A contrast to this lab, where binding rests on SHA-256 collision resistance and on hashing leaves and inner nodes differently."
   },
   {
     "label": "SHA-256 hash function",
