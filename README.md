@@ -133,12 +133,6 @@ both judge in the same way. They were computed with the OpenSSL command line, no
 code. The tree with prefixes equals the eight-item RFC 6962 test tree published in the open-source
 library [transparency-dev/merkle](https://github.com/transparency-dev/merkle/blob/main/testonly/constants.go).
 
----
-
-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -168,3 +162,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [Collision Vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

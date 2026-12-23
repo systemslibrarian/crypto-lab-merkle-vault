@@ -1118,6 +1118,17 @@ function renderApp(): void {
         </aside>
       </header>
       <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li><a class="exhibit-strip-item" href="#section-a"><span class="exhibit-strip-num" aria-hidden="true">01</span> What is a Merkle Tree?</a></li>
+          <li><a class="exhibit-strip-item" href="#section-b"><span class="exhibit-strip-num" aria-hidden="true">02</span> Live Tree Builder</a></li>
+          <li><a class="exhibit-strip-item" href="#section-preimage"><span class="exhibit-strip-num" aria-hidden="true">03</span> The second-preimage attack, mounted</a></li>
+          <li><a class="exhibit-strip-item" href="#section-consistency"><span class="exhibit-strip-num" aria-hidden="true">04</span> Append-only (consistency) proofs</a></li>
+          <li><a class="exhibit-strip-item" href="#section-c"><span class="exhibit-strip-num" aria-hidden="true">05</span> Real-World Systems</a></li>
+          <li><a class="exhibit-strip-item" href="#section-d"><span class="exhibit-strip-num" aria-hidden="true">06</span> Proof Size and Efficiency</a></li>
+          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">07</span> Challenge</a></li>
+        </ol>
+      </nav>
 
       <p class="scope-note" id="scope-note">
         <strong>Where this sits:</strong> the Vault is about the <em>structure</em> — the drawn tree, one
@@ -1744,6 +1755,15 @@ function openChallenge(): void {
   window.addEventListener('hashchange', followLink);
 }
 
+/** A link to an exhibit (an anchor of the exhibit strip) can open the page before the exhibits are drawn. */
+function followExhibitLink(): void {
+  if (!location.hash.startsWith('#section-')) return;
+  document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'start' });
+}
+
 // The exhibits are drawn after the first hash computation, and the Challenge sits below them.
-// Adding it afterwards lets a link straight to #challenge scroll to the right place.
-bootstrap().then(openChallenge);
+// Adding it afterwards lets a link straight to #challenge, or to an exhibit, scroll to the right place.
+bootstrap().then(() => {
+  openChallenge();
+  followExhibitLink();
+});
