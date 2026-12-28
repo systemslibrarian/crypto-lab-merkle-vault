@@ -607,6 +607,11 @@ textarea:focus-visible,
   font-size: 0.85rem;
 }
 
+/* Shown only where the tree levels are left-aligned and can run off screen. */
+.tree-scroll-hint {
+  display: none;
+}
+
 .table-scroll {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -1085,6 +1090,11 @@ button.tree-node:hover {
 
   .tree-level {
     justify-content: start;
+  }
+
+  .tree-scroll-hint {
+    display: block;
+    margin-bottom: 0.4rem;
   }
 }
 

@@ -121,7 +121,7 @@ npm run test:challenge-mutations  # proves that the Challenge tests notice a bro
 - **80 unit tests**, 15 of them for the Challenge.
 - **17 tests for the Python kit**, which has its own separate Python version of both trees and both
   verifiers. They need Python 3.10 or newer.
-- **28 browser tests**, 12 of them for the Challenge. The Challenge tests run the starter, the
+- **29 browser tests**, 12 of them for the Challenge. The Challenge tests run the starter, the
   solution and several wrong programs with real Python in the page. They also check the finished
   panel for accessibility problems on a desktop, a phone and a small phone screen.
 - **41 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one

@@ -329,6 +329,21 @@ test('proof summary counts the sibling hashes actually supplied for each leaf', 
   }
 });
 
+test('a phone screen says that the tree scrolls sideways, and a wide screen does not', async ({ page }) => {
+  const tree = page.locator('#tree-view');
+  const hint = page.locator('.tree-scroll-hint');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await gotoLab(page);
+  const size = await tree.evaluate((el) => ({ content: el.scrollWidth, window: el.clientWidth }));
+  expect(size.content).toBeGreaterThan(size.window);
+  await expect(hint).toBeVisible();
+  await expect(hint).toContainText('scroll it sideways to see every leaf');
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect(hint).toBeHidden();
+});
+
 test('leaf-count calculator preserves edits and labels its maximum sibling bytes', async ({ page }) => {
   await page.goto('.');
   const input = page.locator('#proof-n');

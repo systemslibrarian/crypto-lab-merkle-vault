@@ -1192,6 +1192,7 @@ function renderApp(): void {
           <button type="button" id="tamper-leaf" class="danger" ${state.tree && !state.tampered && !leavesStale ? '' : 'disabled'}>Tamper Leaf</button>
           <button type="button" id="restore-tree" class="secondary" ${state.tampered ? '' : 'disabled'}>Restore Original</button>
         </div>
+        ${state.tree && state.leaves.length >= 4 ? '<p class="field-hint tree-scroll-hint">If the tree is wider than your screen, scroll it sideways to see every leaf.</p>' : ''}
         <div
           id="tree-view"
           class="tree-shell"
