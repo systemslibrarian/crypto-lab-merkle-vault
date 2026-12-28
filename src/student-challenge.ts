@@ -64,7 +64,7 @@ export function mountMerkleVaultChallenge(panel: HTMLElement): StudentWorkspace 
   return mountStudentWorkspace(panel, {
     exercises: [secondPreimage],
     kind: 'Forge',
-    level: 'Beginner',
+    level: 'Intermediate',
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
     goal: 'Make the naive verifier accept an item that was never in the list.',

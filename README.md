@@ -46,7 +46,7 @@ Enter up to 16 items (or use the library catalog, Git commits, or transaction pr
 ## Challenge: Forge an Item in Python
 
 The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-merkle-vault/#challenge) lets
-students write and run Python in the page. It has one exercise, at beginner level: make the naive
+students write and run Python in the page. It has one exercise, at intermediate level: make the naive
 verifier accept an item that was never in the list. The naive verifier is the one without domain
 separation in Section B2.
 
