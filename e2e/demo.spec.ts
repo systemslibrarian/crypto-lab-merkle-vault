@@ -329,18 +329,43 @@ test('proof summary counts the sibling hashes actually supplied for each leaf', 
   }
 });
 
-test('a phone screen says that the tree scrolls sideways, and a wide screen does not', async ({ page }) => {
+test('every leaf of a tree wider than its box can be reached, and a note says how', async ({ page }) => {
   const tree = page.locator('#tree-view');
   const hint = page.locator('.tree-scroll-hint');
+  const leaves = tree.locator('button.tree-node');
+  const overflows = () => tree.evaluate((el) => el.scrollWidth > el.clientWidth + 1);
+  const buildLeaves = async (count: number) => {
+    await page.locator('#leaf-input').fill(Array.from({ length: count }, (_, i) => `Leaf ${i}`).join('\n'));
+    await page.locator('#build-tree').click();
+    await expect(leaves).toHaveCount(count);
+  };
 
+  // Phone: the default tree is wider than the screen.
   await page.setViewportSize({ width: 390, height: 844 });
   await gotoLab(page);
-  const size = await tree.evaluate((el) => ({ content: el.scrollWidth, window: el.clientWidth }));
-  expect(size.content).toBeGreaterThan(size.window);
+  expect(await overflows()).toBe(true);
   await expect(hint).toBeVisible();
-  await expect(hint).toContainText('scroll it sideways to see every leaf');
+  await expect(hint).toContainText('Scroll it sideways to see every leaf');
 
+  // Desktop: a 16-leaf tree is wider than its box too. The first leaf must start
+  // inside the box, because a box cannot scroll past its own left edge.
   await page.setViewportSize({ width: 1280, height: 900 });
+  await buildLeaves(16);
+  expect(await overflows()).toBe(true);
+  await expect(hint).toBeVisible();
+  const edges = await tree.evaluate((el) => ({
+    scrolled: el.scrollLeft,
+    box: el.getBoundingClientRect().left,
+    first: el.querySelector('button.tree-node')!.getBoundingClientRect().left,
+  }));
+  expect(edges.scrolled).toBe(0);
+  expect(edges.first).toBeGreaterThanOrEqual(edges.box);
+  await leaves.first().click();
+  await leaves.last().click();
+
+  // A tree that fits has no note.
+  await buildLeaves(4);
+  expect(await overflows()).toBe(false);
   await expect(hint).toBeHidden();
 });
 

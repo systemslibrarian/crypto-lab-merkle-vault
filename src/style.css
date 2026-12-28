@@ -275,7 +275,10 @@ svg.tree-connectors {
   z-index: 1;
   display: grid;
   grid-auto-flow: column;
+  /* Plain centering pushes the first leaves of a wide tree past the left edge,
+     where no scrolling can reach them. "safe" starts at that edge instead. */
   justify-content: center;
+  justify-content: safe center;
   gap: 0.6rem;
   margin: 0.45rem 0;
 }
@@ -607,9 +610,9 @@ textarea:focus-visible,
   font-size: 0.85rem;
 }
 
-/* Shown only where the tree levels are left-aligned and can run off screen. */
+/* drawTreeConnectors() shows this only while the tree is wider than its box. */
 .tree-scroll-hint {
-  display: none;
+  margin-bottom: 0.4rem;
 }
 
 .table-scroll {
@@ -1090,11 +1093,6 @@ button.tree-node:hover {
 
   .tree-level {
     justify-content: start;
-  }
-
-  .tree-scroll-hint {
-    display: block;
-    margin-bottom: 0.4rem;
   }
 }
 
